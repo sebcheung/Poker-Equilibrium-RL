@@ -46,7 +46,8 @@ def cfr_reference(game, iterations: int):
     solver = pyspiel.CFRPlusSolver(game)
     for _ in range(iterations):
         solver.evaluate_and_update_policy()
-    return solver.average_policy()
+    # The C++ average policy points into the solver's memory; copy it before the solver is freed.
+    return to_tabular(game, solver.average_policy())
 
 
 def seat_averaged_value(game, a, b) -> float:
