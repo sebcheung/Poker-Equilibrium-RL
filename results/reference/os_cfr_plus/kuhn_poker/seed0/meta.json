@@ -1,0 +1,23 @@
+{
+  "method": "os_cfr_plus",
+  "game": "kuhn_poker",
+  "seed": 0,
+  "config": {
+    "solver": "os_cfr_plus",
+    "iterations": 10000,
+    "implementation": "open_spiel C++"
+  },
+  "config_hash": "60f2f547c8",
+  "git": {
+    "commit": "252e0badd2aa282b3de6ec316ccf8de4a3b0cdbf",
+    "dirty": true
+  },
+  "versions": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "numpy": "2.5.4",
+    "torch": "2.15.0+cpu",
+    "pyspiel": "2.0.2"
+  },
+  "started_utc": "2026-11-15T21:38:14+00:00"
+}
