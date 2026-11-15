@@ -1,0 +1,40 @@
+{
+  "method": "deep_cfr",
+  "game": "kuhn_poker",
+  "seed": 0,
+  "config": {
+    "game": "kuhn_poker",
+    "iterations": 300,
+    "num_evals": 15,
+    "solver": {
+      "advantage_hidden": [
+        64,
+        64
+      ],
+      "strategy_hidden": [
+        64,
+        64
+      ],
+      "traversals": 100,
+      "advantage_capacity": 1000000,
+      "strategy_capacity": 1000000,
+      "advantage_train_steps": 200,
+      "strategy_train_steps": 2000,
+      "batch_size": 256,
+      "lr": 0.001
+    }
+  },
+  "config_hash": "e5447b732d",
+  "git": {
+    "commit": "c13e6d1e3b30743d91f0087d8f52d52efdd3fdf9",
+    "dirty": true
+  },
+  "versions": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "numpy": "2.5.4",
+    "torch": "2.15.0+cpu",
+    "pyspiel": "2.0.2"
+  },
+  "started_utc": "2026-11-15T21:51:44+00:00"
+}
