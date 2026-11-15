@@ -4,17 +4,35 @@ import numpy as np
 
 
 class ArrayBuffer:
-    """Preallocated columns; subclasses decide which slot a new item goes to."""
+    """Numpy columns that grow by doubling up to `capacity`; subclasses pick each item's slot.
+
+    Growing on demand keeps memory proportional to what is stored (large capacities
+    are often never reached, and Windows commits preallocated arrays in full).
+    """
+
+    INITIAL_ROWS = 1024
 
     def __init__(self, capacity: int, fields: dict[str, tuple[tuple, np.dtype]]):
         self.capacity = capacity
-        self.data = {k: np.zeros((capacity, *shape), dtype=dt) for k, (shape, dt) in fields.items()}
+        rows = min(capacity, self.INITIAL_ROWS)
+        self.data = {k: np.zeros((rows, *shape), dtype=dt) for k, (shape, dt) in fields.items()}
         self.size = 0
 
     def __len__(self):
         return self.size
 
+    def _grow(self, slot: int):
+        rows = len(next(iter(self.data.values())))
+        if slot < rows:
+            return
+        new_rows = min(self.capacity, max(2 * rows, slot + 1))
+        for k, v in self.data.items():
+            grown = np.zeros((new_rows, *v.shape[1:]), dtype=v.dtype)
+            grown[:rows] = v
+            self.data[k] = grown
+
     def _write(self, slot: int, item: dict):
+        self._grow(slot)
         for k, v in item.items():
             self.data[k][slot] = v
 

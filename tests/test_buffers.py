@@ -13,6 +13,23 @@ def test_replay_overwrites_oldest():
     assert sorted(buf.all()["x"].tolist()) == [2, 3, 4]
 
 
+def test_storage_grows_with_use_not_capacity():
+    buf = ReplayBuffer(10_000_000, FIELDS)
+    assert len(buf.data["x"]) == ReplayBuffer.INITIAL_ROWS
+    for i in range(3000):
+        buf.add(x=i, v=[i, i])
+    assert ReplayBuffer.INITIAL_ROWS < len(buf.data["x"]) < 10_000
+    assert buf.all()["x"].tolist() == list(range(3000))  # nothing lost while growing
+
+
+def test_growth_stops_at_capacity_and_wraps():
+    buf = ReplayBuffer(1500, FIELDS)
+    for i in range(4000):
+        buf.add(x=i, v=[i, i])
+    assert len(buf.data["x"]) == 1500
+    assert sorted(buf.all()["x"].tolist()) == list(range(2500, 4000))
+
+
 def test_sample_shapes():
     buf = ReplayBuffer(10, FIELDS)
     for i in range(4):
