@@ -1,0 +1,40 @@
+{
+  "method": "deep_cfr",
+  "game": "leduc_poker",
+  "seed": 0,
+  "config": {
+    "game": "leduc_poker",
+    "iterations": 300,
+    "num_evals": 15,
+    "solver": {
+      "advantage_hidden": [
+        128,
+        128
+      ],
+      "strategy_hidden": [
+        128,
+        128
+      ],
+      "traversals": 300,
+      "advantage_capacity": 1000000,
+      "strategy_capacity": 1000000,
+      "advantage_train_steps": 400,
+      "strategy_train_steps": 4000,
+      "batch_size": 512,
+      "lr": 0.001
+    }
+  },
+  "config_hash": "6a104b9e88",
+  "git": {
+    "commit": "776901dfde65f4c84d8a264228d1df59338daaf0",
+    "dirty": false
+  },
+  "versions": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "numpy": "2.5.4",
+    "torch": "2.15.0+cpu",
+    "pyspiel": "2.0.2"
+  },
+  "started_utc": "2026-11-15T22:47:27+00:00"
+}
