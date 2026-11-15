@@ -22,6 +22,24 @@ def test_writes_csv_and_meta(tmp_path):
     assert len(meta["git"]["commit"]) == 40
 
 
+def test_dirty_flag_ignores_untracked_files(tmp_path, monkeypatch):
+    import subprocess
+    from eval import logger
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    git = lambda *a: subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *a], cwd=repo,
+                                    check=True, capture_output=True)
+    git("init")
+    (repo / "code.py").write_text("x = 1\n")
+    git("add", "code.py")
+    git("commit", "-m", "init")
+    monkeypatch.setattr(logger, "REPO_ROOT", repo)
+    (repo / "results.csv").write_text("untracked\n")
+    assert logger.git_commit()["dirty"] is False
+    (repo / "code.py").write_text("x = 2\n")
+    assert logger.git_commit()["dirty"] is True
+
+
 def test_excludes_eval_time(tmp_path):
     with RunLogger(tmp_path, "m", "g", 0, {}) as log:
         with log.evaluating():
