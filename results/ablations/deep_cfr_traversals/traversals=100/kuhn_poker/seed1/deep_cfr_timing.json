@@ -1,0 +1,10 @@
+{
+  "training_s": 184.72134280001046,
+  "strategy_fit_s_total": 48.46134599999641,
+  "strategy_fits": 14,
+  "advantage_samples": [
+    43341,
+    30000
+  ],
+  "strategy_samples": 111001
+}

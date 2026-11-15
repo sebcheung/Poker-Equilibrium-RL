@@ -1,0 +1,15 @@
+method,game,seed,iteration,wallclock_s,exploitability,config_hash
+advantage_train_steps=50,kuhn_poker,2,1,0.1980,0.41648923,bf0431006d
+advantage_train_steps=50,kuhn_poker,2,2,0.4862,0.24430533,bf0431006d
+advantage_train_steps=50,kuhn_poker,2,3,0.7498,0.207193,bf0431006d
+advantage_train_steps=50,kuhn_poker,2,5,1.1444,0.092802681,bf0431006d
+advantage_train_steps=50,kuhn_poker,2,8,1.8964,0.09826206,bf0431006d
+advantage_train_steps=50,kuhn_poker,2,12,2.5716,0.15687522,bf0431006d
+advantage_train_steps=50,kuhn_poker,2,17,3.5723,0.088404251,bf0431006d
+advantage_train_steps=50,kuhn_poker,2,26,4.8836,0.11456895,bf0431006d
+advantage_train_steps=50,kuhn_poker,2,39,7.6113,0.1234586,bf0431006d
+advantage_train_steps=50,kuhn_poker,2,59,11.6936,0.10051155,bf0431006d
+advantage_train_steps=50,kuhn_poker,2,88,17.2844,0.10723723,bf0431006d
+advantage_train_steps=50,kuhn_poker,2,133,25.9830,0.089990038,bf0431006d
+advantage_train_steps=50,kuhn_poker,2,200,39.1112,0.1103922,bf0431006d
+advantage_train_steps=50,kuhn_poker,2,300,57.3331,0.12989025,bf0431006d

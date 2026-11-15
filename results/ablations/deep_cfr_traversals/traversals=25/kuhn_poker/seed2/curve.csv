@@ -1,0 +1,15 @@
+method,game,seed,iteration,wallclock_s,exploitability,config_hash
+traversals=25,kuhn_poker,2,1,0.8153,0.41649072,9a5324d1b6
+traversals=25,kuhn_poker,2,2,1.6427,0.21877259,9a5324d1b6
+traversals=25,kuhn_poker,2,3,2.3565,0.1876366,9a5324d1b6
+traversals=25,kuhn_poker,2,5,3.6592,0.15084521,9a5324d1b6
+traversals=25,kuhn_poker,2,8,5.5745,0.10321694,9a5324d1b6
+traversals=25,kuhn_poker,2,12,8.7696,0.08706144,9a5324d1b6
+traversals=25,kuhn_poker,2,17,12.4260,0.078375548,9a5324d1b6
+traversals=25,kuhn_poker,2,26,18.7659,0.045294565,9a5324d1b6
+traversals=25,kuhn_poker,2,39,27.9589,0.069690785,9a5324d1b6
+traversals=25,kuhn_poker,2,59,42.4680,0.036335819,9a5324d1b6
+traversals=25,kuhn_poker,2,88,61.0456,0.033651383,9a5324d1b6
+traversals=25,kuhn_poker,2,133,91.1476,0.017536333,9a5324d1b6
+traversals=25,kuhn_poker,2,200,137.0528,0.018775849,9a5324d1b6
+traversals=25,kuhn_poker,2,300,205.3388,0.027513844,9a5324d1b6
