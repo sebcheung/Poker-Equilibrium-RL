@@ -28,6 +28,19 @@ def test_reservoir_only_stores_best_response_actions(eta, expected):
     assert len(ag.reservoir) == expected
 
 
+def test_acting_triggers_learning_of_both_networks():
+    ag = make(anticipatory=1.0, learn_every=4, min_buffer_to_learn=8, batch_size=8)
+    q0 = [p.clone() for p in ag.q.parameters()]
+    pi0 = [p.clone() for p in ag.pi.parameters()]
+    for _ in range(40):
+        ag.start_episode()
+        a = ag.act(OBS, MASK)
+        ag.add_transition(OBS, a, 1.0, OBS, np.zeros(2, np.float32), True)
+    assert ag.learn_steps > 0 and not any(np.isnan(ag.last_losses))
+    assert any(not torch.equal(a, b) for a, b in zip(q0, ag.q.parameters()))
+    assert any(not torch.equal(a, b) for a, b in zip(pi0, ag.pi.parameters()))
+
+
 def test_epsilon_decays_linearly():
     ag = make(eps_start=0.1, eps_end=0.0, eps_decay_steps=100)
     assert ag.epsilon == pytest.approx(0.1)

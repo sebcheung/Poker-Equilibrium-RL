@@ -70,23 +70,25 @@ class NFSPAgent:
     def start_episode(self):
         self.best_response_mode = self.rng.random() < self.cfg.anticipatory
 
-    @torch.no_grad()
     def act(self, obs: np.ndarray, mask: np.ndarray) -> int:
-        x, m = torch.from_numpy(obs)[None], torch.from_numpy(mask)[None]
-        legal = np.flatnonzero(mask)
-        if self.best_response_mode:
-            if self.rng.random() < self.epsilon:
-                a = int(self.rng.choice(legal))
-            else:
-                a = int(masked_logits(self.q(x), m).argmax())
-            self.reservoir.add(obs=obs, action=a, mask=mask)
-        else:
-            p = masked_softmax(self.pi(x), m)[0].numpy().astype(np.float64)
-            a = int(self.rng.choice(self.num_actions, p=p / p.sum()))
+        a = self._choose(obs, mask)
         self.steps += 1
         if self.steps % self.cfg.learn_every == 0:
             self.learn()
         return a
+
+    @torch.no_grad()
+    def _choose(self, obs: np.ndarray, mask: np.ndarray) -> int:
+        x, m = torch.from_numpy(obs)[None], torch.from_numpy(mask)[None]
+        if self.best_response_mode:
+            if self.rng.random() < self.epsilon:
+                a = int(self.rng.choice(np.flatnonzero(mask)))
+            else:
+                a = int(masked_logits(self.q(x), m).argmax())
+            self.reservoir.add(obs=obs, action=a, mask=mask)
+            return a
+        p = masked_softmax(self.pi(x), m)[0].numpy().astype(np.float64)
+        return int(self.rng.choice(self.num_actions, p=p / p.sum()))
 
     def add_transition(self, obs, action, reward, next_obs, next_mask, done):
         self.replay.add(obs=obs, action=action, reward=reward, next_obs=next_obs,
