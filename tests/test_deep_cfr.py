@@ -81,3 +81,17 @@ def test_traversal_uses_sigma_weighted_baseline_and_linear_weights():
     assert np.abs(adv["target"]).max() > 0.1
     strat = solver.strat_mem.all()
     assert np.allclose(strat["target"], sigma) and np.all(strat["t"] == 3)
+
+
+def test_layer_norm_switch_is_off_by_default_and_sits_before_the_output_layer():
+    from torch import nn
+    from nfsp_deepcfr.networks import MLP
+    assert not any(isinstance(m, nn.LayerNorm) for m in MLP(4, [8, 8], 2))
+    net = MLP(4, [8, 8], 2, layer_norm=True)
+    assert isinstance(net[-2], nn.LayerNorm) and net[-2].normalized_shape == (8,) and isinstance(net[-1], nn.Linear)
+    solver = DeepCFRSolver(KUHN, DeepCFRConfig(traversals=5, advantage_train_steps=2, strategy_train_steps=2,
+                                               layer_norm=True), np.random.default_rng(0))
+    solver.iterate()
+    solver.train_strategy_network()
+    for net in (*solver.adv_nets, solver.strategy_net):
+        assert any(isinstance(m, nn.LayerNorm) for m in net)

@@ -7,11 +7,13 @@ NEG = -1e9  # masked logit: softmax gives illegal actions zero probability
 
 
 class MLP(nn.Sequential):
-    def __init__(self, in_dim: int, hidden: list[int], out_dim: int):
+    def __init__(self, in_dim: int, hidden: list[int], out_dim: int, layer_norm: bool = False):
         layers, d = [], in_dim
         for h in hidden:
             layers += [nn.Linear(d, h), nn.ReLU()]
             d = h
+        if layer_norm:  # normalise the last hidden layer, as OpenSpiel's Deep CFR networks do
+            layers.append(nn.LayerNorm(d))
         layers.append(nn.Linear(d, out_dim))
         super().__init__(*layers)
 

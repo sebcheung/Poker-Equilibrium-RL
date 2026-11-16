@@ -54,18 +54,32 @@ that OpenSpiel's NFSP counts epsilon-decay and target-sync steps differently
 | Kuhn | NFSP, final (1M) | 0.205 to 0.207 | 0.19 to 0.25 |
 | Kuhn | Deep CFR, final (300 iterations) | 0.022 to 0.032 | 0.013 to 0.043 |
 | Leduc | NFSP, 1M episodes | 1.51 to 1.55 | 1.26 to 1.42 (at 1.07M) |
-| Leduc | Deep CFR, final (300 iterations) | 0.155 to 0.182 | 0.27 to 0.29 |
+| Leduc | Deep CFR, final (300 iterations) | 0.155 to 0.182 | 0.27 to 0.29 (0.15 to 0.20 with `LayerNorm`) |
 
 NFSP agrees on both games and Deep CFR agrees on Kuhn: same ballpark and same shape,
 including the late rise of NFSP on Kuhn, which suggests that rise is not specific to our
-code. **Deep CFR on Leduc does not agree:** OpenSpiel's is about 1.6 times lower, with a
-tight spread on both sides, so this is a real gap and we do not claim equivalence there. We
-did not find the cause. Two differences in OpenSpiel's implementation could matter and are
-untested: its MLP has a `LayerNorm` before the output layer, and its strategy network
-regresses raw outputs onto the stored probabilities whereas ours applies a masked softmax
-first. The Leduc ablation below (training steps dominate) points the same way, since a
-change that makes the networks fit faster per step would close part of the gap, but that is
-a guess.
+code. **Deep CFR on Leduc did not agree at first:** OpenSpiel's ended about 1.6 times lower,
+with a tight spread on both sides.
+
+We compared the two implementations line by line. The traversal, regret targets, iteration
+weights, strategy memory and regret matching are the same. The networks differ: OpenSpiel's
+have a `LayerNorm` before the output layer and ours did not. We added it as an option
+(`layer_norm`, off by default so the main runs stay reproducible) and reran Leduc on seeds 0
+to 2 (`results/gap/`):
+
+| Leduc Deep CFR, seeds 0 to 2 | final | best checkpoint | training time |
+|---|---|---|---|
+| ours, as in the main runs | 0.276 ± 0.012 | 0.256 | 843 s |
+| ours with `LayerNorm` | 0.170 ± 0.025 | 0.160 | 876 s |
+| ours with 4x training steps (1,600) | 0.182 ± 0.037 | 0.157 | 2,430 s |
+| OpenSpiel | 0.166 ± 0.014 | 0.160 | 1,662 s |
+
+`LayerNorm` alone closes the gap at no extra cost. Quadrupling the training steps closes most
+of it at about three times the cost. So the gap came from how quickly the advantage networks
+fit within their training budget, not from the algorithm, which agrees with the Leduc
+ablation where training steps had the largest effect. On Kuhn `LayerNorm` also helps a little
+(final 0.019 ± 0.003 against 0.032 ± 0.010, best checkpoint about the same). The Deep CFR
+numbers elsewhere in this report are from the main runs without `LayerNorm`.
 
 ### 3.3 Head-to-head (average chips per hand)
 
@@ -155,9 +169,10 @@ hypothesis. For the same reason a final-checkpoint comparison understates NFSP o
 **Limitations.**
 - The Leduc settings were not tuned, and Leduc NFSP is still improving at 3M episodes, so its
   Leduc numbers should be read as untuned and possibly undertrained.
-- Our Leduc Deep CFR ends 1.6 times above OpenSpiel's with the same hyperparameter values and
-  the cause is unknown (section 3.2); its ablation shows it is limited by advantage training
-  steps. Its Leduc numbers are therefore probably worse than what the method can reach.
+- The Deep CFR main runs have no `LayerNorm`. With it, Leduc Deep CFR reaches about 0.17
+  instead of 0.28 at the same cost (section 3.2), so the main Leduc numbers understate what
+  our implementation can do. The ablations and head-to-head tables also use the version
+  without it, and were not rerun.
 - The Leduc ablations are a reduced set (two factors per method, NFSP at 1M episodes);
   network and buffer sizes were ablated on Kuhn only.
 - Main runs use 5 seeds and ablations 3, so differences below about one standard deviation

@@ -51,3 +51,15 @@ def test_write_table_is_utf8(tmp_path):
     write_table(df, tmp_path / "out", "kuhn_poker")
     assert "±".encode("utf-8") in (tmp_path / "out" / "kuhn_poker.md").read_bytes()
     assert (tmp_path / "out" / "kuhn_poker.csv").exists()
+
+
+def test_deep_cfr_with_layer_norm_round_trips(tmp_path):
+    cfg = {"game": "kuhn_poker", "iterations": 1, "num_evals": 1,
+           "solver": {"strategy_hidden": [8], "traversals": 5, "advantage_train_steps": 2,
+                      "strategy_train_steps": 2, "layer_norm": True}}
+    train_dcfr("kuhn_poker", cfg, 0, str(tmp_path))
+    pol = load_deep_cfr(tmp_path / "deep_cfr" / "kuhn_poker" / "seed0", KUHN)
+    state = KUHN.new_initial_state()
+    state.apply_action(0)
+    state.apply_action(1)
+    assert np.isclose(sum(pol.action_probabilities(state).values()), 1)
