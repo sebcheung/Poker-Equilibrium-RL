@@ -1,0 +1,15 @@
+method,game,seed,iteration,wallclock_s,exploitability,config_hash
+advantage_capacity=100000,kuhn_poker,2,1,0.4575,0.4164336,686fd898f0
+advantage_capacity=100000,kuhn_poker,2,2,0.8772,0.14816096,686fd898f0
+advantage_capacity=100000,kuhn_poker,2,3,1.3484,0.15690609,686fd898f0
+advantage_capacity=100000,kuhn_poker,2,5,2.3300,0.10834996,686fd898f0
+advantage_capacity=100000,kuhn_poker,2,8,3.5770,0.052876851,686fd898f0
+advantage_capacity=100000,kuhn_poker,2,12,5.3545,0.046277524,686fd898f0
+advantage_capacity=100000,kuhn_poker,2,17,7.8484,0.03906526,686fd898f0
+advantage_capacity=100000,kuhn_poker,2,26,11.9710,0.02399874,686fd898f0
+advantage_capacity=100000,kuhn_poker,2,39,17.6353,0.027111041,686fd898f0
+advantage_capacity=100000,kuhn_poker,2,59,26.3617,0.019705485,686fd898f0
+advantage_capacity=100000,kuhn_poker,2,88,44.7255,0.012635022,686fd898f0
+advantage_capacity=100000,kuhn_poker,2,133,71.4654,0.029909276,686fd898f0
+advantage_capacity=100000,kuhn_poker,2,200,108.6663,0.021256187,686fd898f0
+advantage_capacity=100000,kuhn_poker,2,300,166.2810,0.02329977,686fd898f0

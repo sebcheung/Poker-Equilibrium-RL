@@ -1,0 +1,15 @@
+method,game,seed,iteration,wallclock_s,exploitability,config_hash
+"advantage_hidden=[256,256]",kuhn_poker,2,1,1.1842,0.41666656,cae28558ee
+"advantage_hidden=[256,256]",kuhn_poker,2,2,2.3808,0.16028616,cae28558ee
+"advantage_hidden=[256,256]",kuhn_poker,2,3,3.4124,0.15911953,cae28558ee
+"advantage_hidden=[256,256]",kuhn_poker,2,5,5.8477,0.12662125,cae28558ee
+"advantage_hidden=[256,256]",kuhn_poker,2,8,9.9310,0.05495294,cae28558ee
+"advantage_hidden=[256,256]",kuhn_poker,2,12,14.8230,0.061035073,cae28558ee
+"advantage_hidden=[256,256]",kuhn_poker,2,17,22.3297,0.025083975,cae28558ee
+"advantage_hidden=[256,256]",kuhn_poker,2,26,38.8707,0.025527376,cae28558ee
+"advantage_hidden=[256,256]",kuhn_poker,2,39,62.1845,0.02364346,cae28558ee
+"advantage_hidden=[256,256]",kuhn_poker,2,59,98.4633,0.016605853,cae28558ee
+"advantage_hidden=[256,256]",kuhn_poker,2,88,150.8175,0.045864523,cae28558ee
+"advantage_hidden=[256,256]",kuhn_poker,2,133,230.3521,0.010687411,cae28558ee
+"advantage_hidden=[256,256]",kuhn_poker,2,200,348.6624,0.011354411,cae28558ee
+"advantage_hidden=[256,256]",kuhn_poker,2,300,496.7527,0.03089649,cae28558ee

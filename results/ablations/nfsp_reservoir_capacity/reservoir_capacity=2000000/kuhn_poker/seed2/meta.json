@@ -1,0 +1,41 @@
+{
+  "method": "reservoir_capacity=2000000",
+  "game": "kuhn_poker",
+  "seed": 2,
+  "config": {
+    "game": "kuhn_poker",
+    "episodes": 1000000,
+    "num_evals": 30,
+    "agent": {
+      "hidden": [
+        64
+      ],
+      "replay_capacity": 200000,
+      "reservoir_capacity": 2000000,
+      "anticipatory": 0.1,
+      "batch_size": 128,
+      "learn_every": 64,
+      "min_buffer_to_learn": 1000,
+      "rl_lr": 0.01,
+      "sl_lr": 0.01,
+      "optimizer": "sgd",
+      "target_update_every": 300,
+      "eps_start": 0.06,
+      "eps_end": 0.0,
+      "eps_decay_steps": 1000000
+    }
+  },
+  "config_hash": "5d1fef2142",
+  "git": {
+    "commit": "8412cebb8bbb3ebaa8c2b24e2781e358f043086b",
+    "dirty": false
+  },
+  "versions": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "numpy": "2.5.4",
+    "torch": "2.15.0+cpu",
+    "pyspiel": "2.0.2"
+  },
+  "started_utc": "2026-11-15T23:24:34+00:00"
+}
