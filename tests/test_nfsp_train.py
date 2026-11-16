@@ -19,7 +19,7 @@ def test_episode_transitions_are_consistent():
         # One terminal transition per episode per player, and only terminals carry reward.
         assert int(d["done"].sum()) == 200
         assert np.all(d["reward"][d["done"] == 0] == 0)
-        # Stored actions were legal in the state they were taken from; next masks are legal sets.
+        # Non-terminal next masks have at least two legal actions; terminal masks are empty.
         assert np.all(d["next_mask"][d["done"] == 0].sum(1) >= 2)
         assert np.all(d["next_mask"][d["done"] == 1] == 0)
     # Zero-sum: terminal rewards of the two players cancel overall.

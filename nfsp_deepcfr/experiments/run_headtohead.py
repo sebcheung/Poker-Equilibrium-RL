@@ -81,7 +81,7 @@ def main():
     ap.add_argument("--game", default="kuhn_poker")
     ap.add_argument("--seeds", nargs="+", type=int, default=[0, 1, 2, 3, 4])
     ap.add_argument("--runs", default="results/main")
-    ap.add_argument("--hands", type=int, default=100_000)
+    ap.add_argument("--hands", type=int, default=50_000)
     ap.add_argument("--cfr-iterations", type=int, default=10_000)
     ap.add_argument("--out", default="results/headtohead")
     args = ap.parse_args()

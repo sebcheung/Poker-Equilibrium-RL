@@ -19,7 +19,7 @@ ALGOS = {
         "hidden": [[16], [64], [256]],
         "replay_capacity": [10_000, 50_000, 200_000],
         "reservoir_capacity": [20_000, 200_000, 2_000_000],
-        "learn_every": [16, 64, 256],          # training steps per sample collected
+        "learn_every": [16, 64, 256],          # agent steps between updates (larger = fewer updates)
         "anticipatory": [0.05, 0.1, 0.25, 0.5],
     }),
     "deep_cfr": ("nfsp_deepcfr/configs/deep_cfr_kuhn.yaml", "solver", train_deep_cfr, {

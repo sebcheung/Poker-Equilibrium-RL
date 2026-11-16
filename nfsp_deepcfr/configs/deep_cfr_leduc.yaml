@@ -1,4 +1,4 @@
-# Deep CFR on Leduc (secondary; run only after NFSP results are in).
+# Deep CFR on Leduc. Wider networks and more traversals than Kuhn; untuned.
 game: leduc_poker
 iterations: 300
 num_evals: 15
