@@ -1,0 +1,14 @@
+# Deep CFR on Kuhn. Linear-CFR weighting and from-scratch advantage retraining as in Brown et al. (2019).
+game: kuhn_poker
+iterations: 300
+num_evals: 15
+solver:
+  advantage_hidden: [64, 64]
+  strategy_hidden: [64, 64]
+  traversals: 100
+  advantage_capacity: 1000000
+  strategy_capacity: 1000000
+  advantage_train_steps: 200
+  strategy_train_steps: 2000
+  batch_size: 256
+  lr: 0.001
