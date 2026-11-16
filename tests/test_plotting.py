@@ -56,3 +56,11 @@ def test_styles_fix_color_and_linestyle_per_label(tmp_path):
     assert lines["a"].get_color() == "tab:red" and lines["a"].get_linestyle() == "--"
     assert lines["b"].get_color() != "tab:red"
     save_figure(ax, tmp_path / "fig.png")
+
+
+def test_band_can_be_dropped():
+    from matplotlib.collections import PolyCollection
+    with_band = plot_curves(_synthetic("a"), "kuhn_poker")
+    without = plot_curves(_synthetic("a"), "kuhn_poker", band=False)
+    has_band = lambda ax: any(isinstance(c, PolyCollection) for c in ax.collections)
+    assert has_band(with_band) and not has_band(without) and len(without.get_lines()) == 1

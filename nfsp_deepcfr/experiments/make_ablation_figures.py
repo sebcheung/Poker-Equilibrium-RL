@@ -62,7 +62,7 @@ def main():
     for x, suffix in (("iteration", "iters"), ("wallclock_s", "time")):
         fig, axes = plt.subplots(1, len(factors), figsize=(4.2 * len(factors), 3.8), sharey=True, squeeze=False)
         for ax, (factor, df) in zip(axes[0], factors.items()):
-            plot_curves(df, args.game, x=x, ax=ax, title=factor)
+            plot_curves(df, args.game, x=x, ax=ax, title=factor, band=False)  # spread is in the .md table
         save_figure(axes[0][0], f"{stem}_{suffix}.png")
         print(f"{stem}_{suffix}.png")
     Path(f"{stem}.md").write_text(to_markdown(factors), encoding="utf-8")
