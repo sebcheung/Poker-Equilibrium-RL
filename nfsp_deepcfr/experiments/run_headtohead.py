@@ -39,6 +39,7 @@ def load_deep_cfr(run: Path, game) -> NetworkPolicy:
     cfg = json.loads((run / "meta.json").read_text())["config"]
     net = MLP(game.information_state_tensor_size(), cfg["solver"]["strategy_hidden"], game.num_distinct_actions())
     net.load_state_dict(torch.load(run / "strategy_net.pt"))
+    # One network serves both seats: the info-state tensor encodes which player is acting.
     return NetworkPolicy([net, net], game.num_distinct_actions())
 
 

@@ -7,7 +7,10 @@ from nfsp_deepcfr.networks import masked_softmax
 
 
 class NetworkPolicy:
-    """Per-player policy networks -> `action_probabilities` / `batch_action_probabilities`."""
+    """Per-player policy networks -> `action_probabilities` / `batch_action_probabilities`.
+
+    Used for NFSP average policies and the Deep CFR strategy network alike.
+    """
 
     def __init__(self, nets: list[torch.nn.Module], num_actions: int):
         self.nets, self.num_actions = nets, num_actions

@@ -41,7 +41,7 @@ def regret_matching(adv: np.ndarray, mask: np.ndarray) -> np.ndarray:
     if total > 0:
         return pos / total
     out = np.zeros_like(adv)
-    out[np.flatnonzero(mask)[np.argmax(adv[mask > 0])]] = 1.0
+    out[np.where(mask > 0, adv, -np.inf).argmax()] = 1.0
     return out
 
 
@@ -98,8 +98,12 @@ class DeepCFRSolver:
             for a in state.legal_actions():
                 values[a] = self.traverse(state.child(a), p)
             ev = float(sigma @ values)
+            # Instantaneous regret of this visit. The net regresses these (t-weighted), so its output
+            # approximates cumulative regret, and regret matching on it gives the current strategy.
             self.adv_mem[p].add(obs=obs, target=(values - ev) * mask, mask=mask, t=t)
             return ev
+        # The opponent's strategy here; later iterations weigh more (Linear CFR), so the strategy
+        # net fitted to these samples approximates the average strategy.
         self.strat_mem.add(obs=obs, target=sigma, mask=mask, t=t)
         return self.traverse(state.child(int(self.rng.choice(self.A, p=sigma))), p)
 
