@@ -1,0 +1,41 @@
+{
+  "method": "anticipatory=0.05",
+  "game": "leduc_poker",
+  "seed": 1,
+  "config": {
+    "game": "leduc_poker",
+    "episodes": 1000000,
+    "num_evals": 30,
+    "agent": {
+      "hidden": [
+        128
+      ],
+      "replay_capacity": 200000,
+      "reservoir_capacity": 2000000,
+      "anticipatory": 0.05,
+      "batch_size": 128,
+      "learn_every": 64,
+      "min_buffer_to_learn": 1000,
+      "rl_lr": 0.01,
+      "sl_lr": 0.01,
+      "optimizer": "sgd",
+      "target_update_every": 300,
+      "eps_start": 0.06,
+      "eps_end": 0.0,
+      "eps_decay_steps": 3000000
+    }
+  },
+  "config_hash": "a5bd9c5244",
+  "git": {
+    "commit": "7638d73830ec24a59d79648af5eb9c5a819274c0",
+    "dirty": false
+  },
+  "versions": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "numpy": "2.5.4",
+    "torch": "2.15.0+cpu",
+    "pyspiel": "2.0.2"
+  },
+  "started_utc": "2026-11-16T04:40:01+00:00"
+}
