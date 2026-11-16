@@ -70,6 +70,15 @@ Implemented from scratch following Brown et al. (2019):
 
 ### 2.3 Verification against OpenSpiel
 
-OpenSpiel's PyTorch NFSP and Deep CFR were run with the same hyperparameters
+OpenSpiel's PyTorch NFSP and Deep CFR were run with the same hyperparameter values
 (`run_os_nfsp.py`, `run_os_deep_cfr.py`; 3 seeds) and evaluated by the same code.
 They are used only as a sanity check, never as the evaluated method.
+
+The schedules are not identical. OpenSpiel's NFSP advances the counters that drive its
+epsilon decay and target-network sync only on best-response steps (about a fraction eta of
+all steps), and its learning counter also ticks on terminal steps. On Kuhn with 1M hands
+its epsilon therefore ends near 0.047 rather than 0, and its target network syncs about
+5x less often than ours. Curves are compared for same-ballpark behaviour, not to match.
+Both NFSP implementations show the same late rise in exploitability despite these
+differences. OpenSpiel's Deep CFR has a single `memory_capacity`, which we set to
+`advantage_capacity` (equal to `strategy_capacity` in our configs).

@@ -1,5 +1,6 @@
 """Verification only: OpenSpiel's built-in PyTorch Deep CFR with our config's hyperparameters.
 
+OpenSpiel has one `memory_capacity`; `advantage_capacity` is used for both buffers.
 Replicates its `solve()` loop so the average strategy can be fitted and evaluated
 at the same checkpoints as ours (the strategy fit is excluded from wall-clock).
 

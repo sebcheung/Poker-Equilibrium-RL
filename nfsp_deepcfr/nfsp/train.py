@@ -21,7 +21,9 @@ def play_episode(game, agents: list[NFSPAgent], rng: np.random.Generator):
     """Self-play one hand; each agent stores transitions between its own decisions."""
     A = game.num_distinct_actions()
     state = game.new_initial_state()
-    pending = [None] * len(agents)  # (obs, action) awaiting the player's next observation
+    # A transition runs from a player's decision to that same player's next observation: the
+    # opponent's move is part of the environment. pending[p] holds (obs, action) until then.
+    pending = [None] * len(agents)
     for ag in agents:
         ag.start_episode()
     while not state.is_terminal():

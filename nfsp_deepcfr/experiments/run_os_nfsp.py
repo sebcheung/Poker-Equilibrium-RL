@@ -1,6 +1,8 @@
 """Verification only: OpenSpiel's built-in PyTorch NFSP with our config's hyperparameters.
 
-Its curve should land in the same ballpark as ours, not match exactly.
+Its curve should land in the same ballpark as ours, not match exactly: the values match, but
+OpenSpiel advances its epsilon and target-sync counters only on best-response steps (about
+eta of all steps), so those schedules run more slowly than ours.
 
     python -m nfsp_deepcfr.experiments.run_os_nfsp --config nfsp_deepcfr/configs/nfsp_kuhn.yaml --seeds 0 1 2
 """

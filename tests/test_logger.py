@@ -22,7 +22,7 @@ def test_writes_csv_and_meta(tmp_path):
     assert len(meta["git"]["commit"]) == 40
 
 
-def test_dirty_flag_ignores_untracked_files(tmp_path, monkeypatch):
+def test_dirty_flag_ignores_only_untracked_results(tmp_path, monkeypatch):
     import subprocess
     from eval import logger
     repo = tmp_path / "repo"
@@ -34,8 +34,12 @@ def test_dirty_flag_ignores_untracked_files(tmp_path, monkeypatch):
     git("add", "code.py")
     git("commit", "-m", "init")
     monkeypatch.setattr(logger, "REPO_ROOT", repo)
-    (repo / "results.csv").write_text("untracked\n")
+    (repo / "results").mkdir()
+    (repo / "results" / "curve.csv").write_text("untracked\n")
     assert logger.git_commit()["dirty"] is False
+    (repo / "new_module.py").write_text("y = 1\n")  # untracked source file
+    assert logger.git_commit()["dirty"] is True
+    (repo / "new_module.py").unlink()
     (repo / "code.py").write_text("x = 2\n")
     assert logger.git_commit()["dirty"] is True
 

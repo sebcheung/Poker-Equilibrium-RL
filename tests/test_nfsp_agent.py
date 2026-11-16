@@ -97,3 +97,58 @@ def test_network_policy_is_valid_on_leduc():
     s = tab.states[0]
     single = NetworkPolicy(nets, 3).action_probabilities(s)
     assert set(single) == set(s.legal_actions())
+
+
+def make3(**kw):
+    """Three-action agent for tests that need an illegal action."""
+    cfg = NFSPConfig(hidden=[8], replay_capacity=100, reservoir_capacity=100, min_buffer_to_learn=10**9,
+                     learn_every=10**9, **kw)
+    torch.manual_seed(0)
+    return NFSPAgent(4, 3, cfg, np.random.default_rng(0))
+
+
+def set_output_bias(net, bias):
+    with torch.no_grad():
+        net[-1].weight.zero_()
+        net[-1].bias.copy_(torch.tensor(bias))
+
+
+MASK3 = np.array([1, 0, 1], dtype=np.float32)  # action 1 is illegal
+
+
+def test_epsilon_one_explores_all_legal_actions_and_no_illegal_one():
+    ag = make3(anticipatory=1.0, eps_start=1.0, eps_end=1.0)
+    set_output_bias(ag.q, [0.0, 5.0, 3.0])  # greedy would always pick action 2
+    ag.start_episode()
+    acts = {ag.act(OBS, MASK3) for _ in range(200)}
+    assert acts == {0, 2}
+
+
+def test_epsilon_zero_best_response_is_greedy_over_legal_actions():
+    ag = make3(anticipatory=1.0, eps_start=0.0, eps_end=0.0)
+    set_output_bias(ag.q, [0.0, 5.0, 3.0])  # illegal action 1 has the highest Q
+    ag.start_episode()
+    assert {ag.act(OBS, MASK3) for _ in range(50)} == {2}
+
+
+def test_average_policy_mode_samples_from_pi_not_q():
+    ag = make3(anticipatory=0.0)
+    set_output_bias(ag.q, [9.0, 0.0, 0.0])
+    set_output_bias(ag.pi, [-20.0, 0.0, 20.0])
+    ag.start_episode()
+    assert {ag.act(OBS, MASK3) for _ in range(50)} == {2}
+    assert len(ag.reservoir) == 0
+
+
+def test_target_network_syncs_exactly_every_interval():
+    ag = make(target_update_every=3)
+    for a in (0, 1):
+        for _ in range(64):
+            ag.add_transition(OBS, a, float(a), np.zeros(4, np.float32), np.zeros(2, np.float32), True)
+    synced = lambda: all(torch.equal(p, t) for p, t in zip(ag.q.parameters(), ag.q_target.parameters()))
+    assert synced()
+    ag._learn_q()
+    ag._learn_q()
+    assert not synced()  # online net moved, target still frozen
+    ag._learn_q()
+    assert synced()

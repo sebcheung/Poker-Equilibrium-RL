@@ -43,3 +43,11 @@ def test_saved_networks_round_trip(tmp_path):
         pol = loader(tmp_path / name / "kuhn_poker" / "seed0", KUHN)
         probs = pol.action_probabilities(state)
         assert set(probs) == {0, 1} and np.isclose(sum(probs.values()), 1)
+
+
+def test_write_table_is_utf8(tmp_path):
+    from nfsp_deepcfr.experiments.run_headtohead import write_table
+    df = build_table(KUHN, {s: {"r": UniformRandom(), "c": AlwaysCall(KUHN)} for s in range(2)}, hands=200)
+    write_table(df, tmp_path / "out", "kuhn_poker")
+    assert "±".encode("utf-8") in (tmp_path / "out" / "kuhn_poker.md").read_bytes()
+    assert (tmp_path / "out" / "kuhn_poker.csv").exists()

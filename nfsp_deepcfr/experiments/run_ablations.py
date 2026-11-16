@@ -18,13 +18,13 @@ ALGOS = {
     "nfsp": ("nfsp_deepcfr/configs/nfsp_kuhn.yaml", "agent", train_nfsp, {
         "hidden": [[16], [64], [256]],
         "replay_capacity": [10_000, 50_000, 200_000],
-        "reservoir_capacity": [20_000, 200_000, 2_000_000],
-        "learn_every": [16, 64, 256],          # training steps per sample collected
+        "reservoir_capacity": [20_000, 200_000, 2_000_000],  # 200k and 2M never fill on Kuhn: identical runs
+        "learn_every": [16, 64, 256],          # agent steps between updates (larger = fewer updates)
         "anticipatory": [0.05, 0.1, 0.25, 0.5],
     }),
     "deep_cfr": ("nfsp_deepcfr/configs/deep_cfr_kuhn.yaml", "solver", train_deep_cfr, {
         "advantage_hidden": [[16, 16], [64, 64], [256, 256]],
-        "advantage_capacity": [10_000, 100_000, 1_000_000],
+        "advantage_capacity": [10_000, 100_000, 1_000_000],  # 100k and 1M never fill on Kuhn (~43k samples)
         "advantage_train_steps": [50, 200, 800],
         "traversals": [25, 100, 400],
     }),

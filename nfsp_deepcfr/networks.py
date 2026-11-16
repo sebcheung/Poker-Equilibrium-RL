@@ -3,7 +3,7 @@
 import torch
 from torch import nn
 
-NEG = -1e9
+NEG = -1e9  # masked logit: softmax gives illegal actions zero probability
 
 
 class MLP(nn.Sequential):

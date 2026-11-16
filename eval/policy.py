@@ -35,7 +35,7 @@ class AlwaysCall:
         if self._name == "leduc_poker":
             return {1: 1.0}  # 0 fold, 1 call/check, 2 raise
         # Kuhn: 0 pass, 1 bet. Facing a bet iff any prior betting action was a bet.
-        facing_bet = 1 in state.history()[2:]
+        facing_bet = 1 in state.history()[2:]  # history()[:2] are the two chance deals
         return {1 if facing_bet else 0: 1.0}
 
 

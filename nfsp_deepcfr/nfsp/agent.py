@@ -88,7 +88,7 @@ class NFSPAgent:
             self.reservoir.add(obs=obs, action=a, mask=mask)
             return a
         p = masked_softmax(self.pi(x), m)[0].numpy().astype(np.float64)
-        return int(self.rng.choice(self.num_actions, p=p / p.sum()))
+        return int(self.rng.choice(self.num_actions, p=p / p.sum()))  # renormalise float32 rounding
 
     def add_transition(self, obs, action, reward, next_obs, next_mask, done):
         self.replay.add(obs=obs, action=action, reward=reward, next_obs=next_obs,
@@ -106,6 +106,7 @@ class NFSPAgent:
     @torch.no_grad()
     def td_target(self, b: dict[str, torch.Tensor]) -> torch.Tensor:
         """r + max over the next state's legal actions of Q_target (gamma = 1, episodic)."""
+        # Terminal rows have an all-zero next_mask (max is NEG); `done` zeroes the bootstrap below.
         nxt = self.q_target(b["next_obs"]).masked_fill(b["next_mask"] <= 0, NEG).max(1).values
         return b["reward"] + torch.where(b["done"] > 0, torch.zeros_like(nxt), nxt)
 

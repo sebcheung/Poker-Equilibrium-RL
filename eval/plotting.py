@@ -46,7 +46,8 @@ def aggregate(df: pd.DataFrame, x: str, num_points: int = 100) -> pd.DataFrame:
         grid = np.geomspace(max(lo, 1e-3), hi, num_points) if hi > lo else np.array([hi])
         vals = np.stack([np.exp(np.interp(grid, r[x], np.log(np.maximum(r.exploitability, 1e-12)))) for r in runs])
     mean, ci = _band(vals)
-    # Log-space band for log-axis plots: geometric mean with a CI that stays positive.
+    # Log-space band for log-axis plots: geometric mean with a CI that stays positive
+    # (values are clamped at 1e-12 so the log is defined).
     log_mean, log_ci = _band(np.log(np.maximum(vals, 1e-12)))
     return pd.DataFrame({x: grid, "mean": mean, "ci": ci, "gmean": np.exp(log_mean),
                          "lo": np.exp(log_mean - log_ci), "hi": np.exp(log_mean + log_ci),
