@@ -67,3 +67,17 @@ def test_main_figures_use_readable_names_and_both_axes(tmp_path, monkeypatch):
     make_figures.main()
     assert sorted(p.name for p in out.iterdir()) == ["demo_kuhn_poker_iters.png", "demo_kuhn_poker_time.png"]
     assert set(make_figures.STYLES) <= set(make_figures.NAMES.values())
+
+
+def test_summary_table_per_game_with_readable_names(tmp_path, monkeypatch):
+    from nfsp_deepcfr.experiments import summarize_results
+    write_runs(tmp_path / "runs", "nfsp", "kuhn_poker", level=1.0)
+    write_runs(tmp_path / "runs", "os_cfr", "kuhn_poker", level=0.5, seeds=(0,))
+    write_runs(tmp_path / "runs", "nfsp", "leduc_poker", level=2.0)
+    out = tmp_path / "summary.md"
+    monkeypatch.setattr(sys, "argv", ["x", str(tmp_path / "runs"), "--out", str(out)])
+    summarize_results.main()
+    md = out.read_text(encoding="utf-8")
+    assert md.index("### kuhn_poker") < md.index("### leduc_poker")
+    assert "| NFSP (ours) | 100 | 0.0105 | 0.0007 | 0.0105 | 2 | 2 |" in md
+    assert "| CFR (OpenSpiel C++) | 100 | 0.0050 | - | 0.0050 | 1 | 1 |" in md   # single seed: no sd
