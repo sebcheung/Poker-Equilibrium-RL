@@ -47,3 +47,12 @@ def test_load_and_plot_round_trip(tmp_path):
     for x in ("iteration", "wallclock_s"):
         save_figure(plot_curves(df, "kuhn_poker", x=x), tmp_path / f"{x}.png")
         assert (tmp_path / f"{x}.png").stat().st_size > 0
+
+
+def test_styles_fix_color_and_linestyle_per_label(tmp_path):
+    df = pd.concat([_synthetic("a"), _synthetic("b")])
+    ax = plot_curves(df, "kuhn_poker", styles={"a": {"color": "tab:red", "linestyle": "--"}})
+    lines = {l.get_label().split(" (")[0]: l for l in ax.get_lines()}
+    assert lines["a"].get_color() == "tab:red" and lines["a"].get_linestyle() == "--"
+    assert lines["b"].get_color() != "tab:red"
+    save_figure(ax, tmp_path / "fig.png")

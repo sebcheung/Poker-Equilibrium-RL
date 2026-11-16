@@ -55,16 +55,21 @@ def aggregate(df: pd.DataFrame, x: str, num_points: int = 100) -> pd.DataFrame:
 
 
 def plot_curves(df: pd.DataFrame, game: str, x: str = "iteration", hue: str = "method",
-                ax=None, title: str | None = None):
-    """One line per `hue` value, log-log axes: geometric mean over seeds with a 95% CI band."""
+                ax=None, title: str | None = None, styles: dict[str, dict] | None = None):
+    """One line per `hue` value, log-log axes: geometric mean over seeds with a 95% CI band.
+
+    `styles` maps a label to matplotlib line kwargs (color, linestyle) so a method looks the
+    same in every figure.
+    """
     ax = ax or plt.subplots(figsize=(6, 4))[1]
     sub = df[df.game == game]
     for label, grp in sub.groupby(hue, sort=True):
         agg = aggregate(grp, x)
-        line, = ax.plot(agg[x], agg["gmean"], label=f"{label} (n={agg.n_seeds.iloc[0]})")
+        line, = ax.plot(agg[x], agg["gmean"], label=f"{label} (n={agg.n_seeds.iloc[0]})",
+                        **(styles or {}).get(label, {}))
         ax.fill_between(agg[x], agg["lo"], agg["hi"], color=line.get_color(), alpha=0.2, linewidth=0)
     ax.set(xscale="log", yscale="log", ylabel="exploitability (NashConv / 2), geo. mean",
-           xlabel="iterations" if x == "iteration" else "wall-clock (s)",
+           xlabel="iterations (episodes for NFSP)" if x == "iteration" else "wall-clock (s)",
            title=title or game)
     ax.grid(True, which="both", alpha=0.3)
     ax.legend(fontsize=8)
