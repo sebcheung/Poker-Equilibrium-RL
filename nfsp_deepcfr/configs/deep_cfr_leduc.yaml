@@ -1,0 +1,14 @@
+# Deep CFR on Leduc (secondary; run only after NFSP results are in).
+game: leduc_poker
+iterations: 300
+num_evals: 15
+solver:
+  advantage_hidden: [128, 128]
+  strategy_hidden: [128, 128]
+  traversals: 300
+  advantage_capacity: 1000000
+  strategy_capacity: 1000000
+  advantage_train_steps: 400
+  strategy_train_steps: 4000
+  batch_size: 512
+  lr: 0.001

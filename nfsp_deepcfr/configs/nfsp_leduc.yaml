@@ -1,0 +1,19 @@
+# NFSP on Leduc. Same agent settings as Kuhn except a wider network (OpenSpiel's Leduc example uses 128).
+game: leduc_poker
+episodes: 3000000
+num_evals: 30
+agent:
+  hidden: [128]
+  replay_capacity: 200000
+  reservoir_capacity: 2000000
+  anticipatory: 0.1
+  batch_size: 128
+  learn_every: 64
+  min_buffer_to_learn: 1000
+  rl_lr: 0.01
+  sl_lr: 0.01
+  optimizer: sgd
+  target_update_every: 300
+  eps_start: 0.06
+  eps_end: 0.0
+  eps_decay_steps: 3000000
