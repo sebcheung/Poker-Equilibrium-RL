@@ -1,0 +1,15 @@
+method,game,seed,iteration,wallclock_s,exploitability,config_hash
+traversals=200,leduc_poker,2,1,1.2951,2.6769218,971ee57a9b
+traversals=200,leduc_poker,2,2,2.6629,2.6044443,971ee57a9b
+traversals=200,leduc_poker,2,3,4.0138,1.680372,971ee57a9b
+traversals=200,leduc_poker,2,5,6.8519,0.97728799,971ee57a9b
+traversals=200,leduc_poker,2,8,11.1917,0.77342271,971ee57a9b
+traversals=200,leduc_poker,2,12,16.8460,0.62284052,971ee57a9b
+traversals=200,leduc_poker,2,17,23.8559,0.59278567,971ee57a9b
+traversals=200,leduc_poker,2,26,36.6065,0.44976167,971ee57a9b
+traversals=200,leduc_poker,2,39,55.2321,0.41939015,971ee57a9b
+traversals=200,leduc_poker,2,59,83.7978,0.37932502,971ee57a9b
+traversals=200,leduc_poker,2,88,125.2146,0.34435847,971ee57a9b
+traversals=200,leduc_poker,2,133,191.3318,0.32623173,971ee57a9b
+traversals=200,leduc_poker,2,200,288.0630,0.23465873,971ee57a9b
+traversals=200,leduc_poker,2,300,433.0803,0.34823581,971ee57a9b

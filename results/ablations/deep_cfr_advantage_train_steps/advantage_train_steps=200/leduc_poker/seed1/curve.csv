@@ -1,0 +1,15 @@
+method,game,seed,iteration,wallclock_s,exploitability,config_hash
+advantage_train_steps=200,leduc_poker,1,1,0.7124,2.2421407,257830d66b
+advantage_train_steps=200,leduc_poker,1,2,1.4510,1.759887,257830d66b
+advantage_train_steps=200,leduc_poker,1,3,2.1991,1.0728681,257830d66b
+advantage_train_steps=200,leduc_poker,1,5,3.8212,0.78427231,257830d66b
+advantage_train_steps=200,leduc_poker,1,8,6.1828,0.67367218,257830d66b
+advantage_train_steps=200,leduc_poker,1,12,9.3553,0.78071825,257830d66b
+advantage_train_steps=200,leduc_poker,1,17,13.3325,0.74973949,257830d66b
+advantage_train_steps=200,leduc_poker,1,26,20.4777,0.53923035,257830d66b
+advantage_train_steps=200,leduc_poker,1,39,30.9120,0.50458419,257830d66b
+advantage_train_steps=200,leduc_poker,1,59,46.8532,0.47784922,257830d66b
+advantage_train_steps=200,leduc_poker,1,88,70.1600,0.4972404,257830d66b
+advantage_train_steps=200,leduc_poker,1,133,106.5714,0.39417571,257830d66b
+advantage_train_steps=200,leduc_poker,1,200,160.8654,0.52161382,257830d66b
+advantage_train_steps=200,leduc_poker,1,300,242.3891,0.55062391,257830d66b
