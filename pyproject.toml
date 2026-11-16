@@ -1,0 +1,12 @@
+[project]
+name = "poker-equilibrium-rl"
+version = "0.1.0"
+description = "Tabular vs. neural self-play for equilibrium learning in Kuhn and Leduc poker"
+requires-python = ">=3.11"
+
+[tool.setuptools.packages.find]
+include = ["eval*", "nfsp_deepcfr*", "cfr*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: runs long training or full-game sweeps"]
