@@ -28,8 +28,8 @@ def git_commit() -> dict:
     def run(*args):
         return subprocess.run(["git", *args], cwd=REPO_ROOT, capture_output=True, text=True).stdout.strip()
 
-    # Untracked files (e.g. results being written) don't change the code that ran.
-    dirty = bool(run("status", "--porcelain", "--untracked-files=no"))
+    # Untracked source files change the code that ran; result files being written do not.
+    dirty = bool(run("status", "--porcelain", "--", ".", ":(exclude)results"))
     return {"commit": run("rev-parse", "HEAD") or None, "dirty": dirty}
 
 
