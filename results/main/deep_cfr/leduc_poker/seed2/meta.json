@@ -21,12 +21,13 @@
       "advantage_train_steps": 400,
       "strategy_train_steps": 4000,
       "batch_size": 512,
-      "lr": 0.001
+      "lr": 0.001,
+      "layer_norm": true
     }
   },
-  "config_hash": "6a104b9e88",
+  "config_hash": "a5ecda00be",
   "git": {
-    "commit": "776901dfde65f4c84d8a264228d1df59338daaf0",
+    "commit": "d56a50613bb937ab3efb29dc018036032c04c468",
     "dirty": false
   },
   "versions": {
@@ -36,5 +37,5 @@
     "torch": "2.15.0+cpu",
     "pyspiel": "2.0.2"
   },
-  "started_utc": "2026-11-15T22:47:27+00:00"
+  "started_utc": "2026-11-16T19:58:26+00:00"
 }

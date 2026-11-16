@@ -62,6 +62,8 @@ Implemented from scratch following Brown et al. (2019):
   first fit it is uniform.
 - p's advantage network is **retrained from scratch** each iteration on its
   reservoir with a t-weighted MSE over legal actions (linear-CFR weighting).
+- Both networks put a `LayerNorm` before the output layer (`layer_norm` in the configs).
+  It was added after the verification against OpenSpiel; see section 3.2.
 - The strategy network (masked softmax) is fitted with t-weighted MSE to the
   stored strategies, approximating the average strategy. **It is the evaluated policy.**
 - Implementation note: within an iteration the advantage network is fixed, so
