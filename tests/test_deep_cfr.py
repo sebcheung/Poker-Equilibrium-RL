@@ -59,3 +59,25 @@ def test_few_iterations_beat_uniform_on_kuhn():
     solver.train_strategy_network()
     e = exploitability(KUHN, NetworkPolicy([solver.strategy_net] * 2, 2))
     assert e < 0.25 < 11 / 24
+
+
+def test_traversal_uses_sigma_weighted_baseline_and_linear_weights():
+    """With a fixed non-uniform strategy, stored regrets must be v(a) - sigma.v, tagged with t."""
+    solver = DeepCFRSolver(KUHN, DeepCFRConfig(), np.random.default_rng(0))
+    solver.iteration = 3
+    for p in range(2):
+        net = torch.nn.Linear(KUHN.information_state_tensor_size(), 2)
+        with torch.no_grad():
+            net.weight.zero_()
+            net.bias.copy_(torch.tensor([3.0, 1.0]))  # regret matching -> sigma = [0.75, 0.25] everywhere
+        solver.adv_nets[p] = net
+    root = KUHN.new_initial_state()
+    for _ in range(300):
+        solver.traverse(root.clone(), 0)
+    sigma = np.array([0.75, 0.25])
+    adv = solver.adv_mem[0].all()
+    assert len(adv["t"]) > 0 and np.all(adv["t"] == 3)
+    assert np.allclose(adv["target"] @ sigma, 0, atol=1e-5)  # a uniform baseline would not cancel
+    assert np.abs(adv["target"]).max() > 0.1
+    strat = solver.strat_mem.all()
+    assert np.allclose(strat["target"], sigma) and np.all(strat["t"] == 3)
