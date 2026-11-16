@@ -76,6 +76,12 @@ def to_markdown(df: pd.DataFrame) -> str:
     return "\n".join(lines) + "\n"
 
 
+def write_table(df: pd.DataFrame, out: Path, game: str):
+    out.mkdir(parents=True, exist_ok=True)
+    df.to_csv(out / f"{game}.csv", index=False)
+    (out / f"{game}.md").write_text(to_markdown(df), encoding="utf-8")  # "±" needs UTF-8 on Windows
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--game", default="kuhn_poker")
@@ -95,10 +101,7 @@ def main():
             "cfr+_reference": cfr, "random": UniformRandom(), "always_call": AlwaysCall(game),
         }
     df = build_table(game, agents, args.hands)
-    out = Path(args.out)
-    out.mkdir(parents=True, exist_ok=True)
-    df.to_csv(out / f"{args.game}.csv", index=False)
-    (out / f"{args.game}.md").write_text(to_markdown(df), encoding="utf-8")
+    write_table(df, Path(args.out), args.game)
     print(df.to_string(index=False))
 
 
