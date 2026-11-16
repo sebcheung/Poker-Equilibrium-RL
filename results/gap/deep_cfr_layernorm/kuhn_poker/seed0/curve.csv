@@ -1,0 +1,15 @@
+method,game,seed,iteration,wallclock_s,exploitability,config_hash
+deep_cfr_layernorm,kuhn_poker,0,1,2.1092,0.42476488,83791b1045
+deep_cfr_layernorm,kuhn_poker,0,2,2.4242,0.15232761,83791b1045
+deep_cfr_layernorm,kuhn_poker,0,3,2.7597,0.13212236,83791b1045
+deep_cfr_layernorm,kuhn_poker,0,5,3.3828,0.12369412,83791b1045
+deep_cfr_layernorm,kuhn_poker,0,8,4.3324,0.079121287,83791b1045
+deep_cfr_layernorm,kuhn_poker,0,12,5.6082,0.064396988,83791b1045
+deep_cfr_layernorm,kuhn_poker,0,17,7.2568,0.04459177,83791b1045
+deep_cfr_layernorm,kuhn_poker,0,26,10.1722,0.022192851,83791b1045
+deep_cfr_layernorm,kuhn_poker,0,39,14.4638,0.038901278,83791b1045
+deep_cfr_layernorm,kuhn_poker,0,59,21.0171,0.032243612,83791b1045
+deep_cfr_layernorm,kuhn_poker,0,88,30.6772,0.029181466,83791b1045
+deep_cfr_layernorm,kuhn_poker,0,133,45.5940,0.020620157,83791b1045
+deep_cfr_layernorm,kuhn_poker,0,200,67.9298,0.017168188,83791b1045
+deep_cfr_layernorm,kuhn_poker,0,300,102.0594,0.015855638,83791b1045
