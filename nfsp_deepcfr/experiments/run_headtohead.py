@@ -98,7 +98,7 @@ def main():
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     df.to_csv(out / f"{args.game}.csv", index=False)
-    (out / f"{args.game}.md").write_text(to_markdown(df))
+    (out / f"{args.game}.md").write_text(to_markdown(df), encoding="utf-8")
     print(df.to_string(index=False))
 
 
