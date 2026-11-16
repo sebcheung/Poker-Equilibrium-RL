@@ -22,6 +22,15 @@ def test_aggregate_over_iterations():
     assert agg["mean"].iloc[0] == pytest.approx(1.05) and (agg.ci > 0).all()
 
 
+def test_log_band_stays_positive_with_high_variance():
+    df = pd.DataFrame({"method": "m", "game": "g", "seed": [0, 1, 2], "iteration": 1,
+                       "wallclock_s": 1.0, "exploitability": [1.0, 1e-3, 0.5]})
+    agg = aggregate(df, "iteration")
+    assert agg["mean"].iloc[0] - agg.ci.iloc[0] < 0  # arithmetic band would cross zero
+    assert 0 < agg.lo.iloc[0] < agg.gmean.iloc[0] < agg.hi.iloc[0]
+    assert agg.gmean.iloc[0] == pytest.approx((1.0 * 1e-3 * 0.5) ** (1 / 3))
+
+
 def test_aggregate_over_time_uses_common_range():
     agg = aggregate(_synthetic("a"), "wallclock_s")
     # Slowest seed starts at 1.2 s, fastest ends at 4.0 s.

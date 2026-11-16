@@ -46,20 +46,23 @@ def aggregate(df: pd.DataFrame, x: str, num_points: int = 100) -> pd.DataFrame:
         grid = np.geomspace(max(lo, 1e-3), hi, num_points) if hi > lo else np.array([hi])
         vals = np.stack([np.exp(np.interp(grid, r[x], np.log(np.maximum(r.exploitability, 1e-12)))) for r in runs])
     mean, ci = _band(vals)
-    return pd.DataFrame({x: grid, "mean": mean, "ci": ci, "n_seeds": len(seeds)})
+    # Log-space band for log-axis plots: geometric mean with a CI that stays positive.
+    log_mean, log_ci = _band(np.log(np.maximum(vals, 1e-12)))
+    return pd.DataFrame({x: grid, "mean": mean, "ci": ci, "gmean": np.exp(log_mean),
+                         "lo": np.exp(log_mean - log_ci), "hi": np.exp(log_mean + log_ci),
+                         "n_seeds": len(seeds)})
 
 
 def plot_curves(df: pd.DataFrame, game: str, x: str = "iteration", hue: str = "method",
                 ax=None, title: str | None = None):
-    """One line per `hue` value, log-log axes, shaded 95% CI."""
+    """One line per `hue` value, log-log axes: geometric mean over seeds with a 95% CI band."""
     ax = ax or plt.subplots(figsize=(6, 4))[1]
     sub = df[df.game == game]
     for label, grp in sub.groupby(hue, sort=True):
         agg = aggregate(grp, x)
-        line, = ax.plot(agg[x], agg["mean"], label=f"{label} (n={agg.n_seeds.iloc[0]})")
-        ax.fill_between(agg[x], np.maximum(agg["mean"] - agg.ci, 1e-6), agg["mean"] + agg.ci,
-                        color=line.get_color(), alpha=0.2, linewidth=0)
-    ax.set(xscale="log", yscale="log", ylabel="exploitability (NashConv / 2)",
+        line, = ax.plot(agg[x], agg["gmean"], label=f"{label} (n={agg.n_seeds.iloc[0]})")
+        ax.fill_between(agg[x], agg["lo"], agg["hi"], color=line.get_color(), alpha=0.2, linewidth=0)
+    ax.set(xscale="log", yscale="log", ylabel="exploitability (NashConv / 2), geo. mean",
            xlabel="iterations" if x == "iteration" else "wall-clock (s)",
            title=title or game)
     ax.grid(True, which="both", alpha=0.3)
