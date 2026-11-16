@@ -32,6 +32,7 @@ class DeepCFRConfig:
     strategy_train_steps: int = 2000
     batch_size: int = 256
     lr: float = 1e-3
+    layer_norm: bool = False           # LayerNorm before the output layer of both networks
 
 
 def regret_matching(adv: np.ndarray, mask: np.ndarray) -> np.ndarray:
@@ -61,7 +62,7 @@ class DeepCFRSolver:
         self.adv_mem = [ReservoirBuffer(cfg.advantage_capacity, fields, rng) for _ in range(2)]
         self.strat_mem = ReservoirBuffer(cfg.strategy_capacity, fields, rng)
         self.adv_nets: list[MLP | None] = [None, None]  # None -> uniform before first training
-        self.strategy_net = MLP(self.obs_dim, cfg.strategy_hidden, self.A)
+        self.strategy_net = MLP(self.obs_dim, cfg.strategy_hidden, self.A, cfg.layer_norm)
         self.iteration = 0
         self._cache: list[dict] = [{}, {}]
 
@@ -125,14 +126,14 @@ class DeepCFRSolver:
             self._cache = [{}, {}]
             for _ in range(self.cfg.traversals):
                 self.traverse(root.clone(), p)
-            net = MLP(self.obs_dim, self.cfg.advantage_hidden, self.A)  # retrain from scratch
+            net = MLP(self.obs_dim, self.cfg.advantage_hidden, self.A, self.cfg.layer_norm)  # retrain from scratch
             self._fit(net, self.adv_mem[p], self.cfg.advantage_train_steps,
                       lambda n, b: weighted_mse(n(b["obs"]), b["target"], b["mask"], b["t"]))
             self.adv_nets[p] = net
 
     def train_strategy_network(self) -> float:
         """Fits the average strategy from scratch on the strategy reservoir."""
-        self.strategy_net = MLP(self.obs_dim, self.cfg.strategy_hidden, self.A)
+        self.strategy_net = MLP(self.obs_dim, self.cfg.strategy_hidden, self.A, self.cfg.layer_norm)
         if len(self.strat_mem) == 0:
             return float("nan")
         return self._fit(self.strategy_net, self.strat_mem, self.cfg.strategy_train_steps,
