@@ -27,8 +27,8 @@ config and commit.
   until the CFR-family results are merged. Their wall-clock is C++ speed and is not
   comparable with our Python implementations; compare them on the iteration axis.
 - **Head-to-head.** Average chips per hand (no blinds, so not bb/100), seats
-  swapped every hand, 50k hands per seed. 95% CIs are over seeds, with the exact
-  expected value from the policies alongside.
+  swapped every hand, 50k hands per seed on Kuhn and 20k on Leduc. 95% CIs are over
+  seeds, with the exact expected value from the policies alongside.
 
 ## 2. Methods
 
