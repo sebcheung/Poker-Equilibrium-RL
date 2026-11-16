@@ -31,3 +31,9 @@ python -m venv /c/venvs/poker-rl        # short path: torch's wheel exceeds Wind
   (`method,game,seed,iteration,wallclock_s,exploitability,config_hash`) and `meta.json`
   (seed, config, git commit, package versions). Wall-clock excludes time inside `logger.evaluating()`.
 - `eval.match.head_to_head` reports average chips per hand (seat-swapped) with 95% CIs.
+
+## Run metadata
+
+Each `results/**/meta.json` records the commit the run started from. History was
+rewritten once before publishing, so those hashes are pre-rewrite;
+`results/commit_map.csv` maps each recorded hash to the published commit.
