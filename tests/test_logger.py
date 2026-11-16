@@ -1,0 +1,33 @@
+"""Run logger: CSV schema, metadata, eval-time exclusion."""
+
+import json
+import time
+
+import pandas as pd
+
+from eval.logger import CSV_COLUMNS, RunLogger, config_hash
+
+
+def test_writes_csv_and_meta(tmp_path):
+    cfg = {"lr": 0.1, "hidden": [64]}
+    with RunLogger(tmp_path, "nfsp", "kuhn_poker", 3, cfg) as log:
+        log.log(0, 0.5)
+        log.log(10, 0.25, wallclock_s=1.5)
+    run = tmp_path / "nfsp" / "kuhn_poker" / "seed3"
+    df = pd.read_csv(run / "curve.csv")
+    assert list(df.columns) == CSV_COLUMNS
+    assert df.iteration.tolist() == [0, 10] and df.wallclock_s.iloc[1] == 1.5
+    meta = json.loads((run / "meta.json").read_text())
+    assert meta["seed"] == 3 and meta["config"] == cfg and meta["config_hash"] == df.config_hash[0]
+    assert len(meta["git"]["commit"]) == 40
+
+
+def test_excludes_eval_time(tmp_path):
+    with RunLogger(tmp_path, "m", "g", 0, {}) as log:
+        with log.evaluating():
+            time.sleep(0.2)
+        assert log.elapsed < 0.1
+
+
+def test_config_hash_is_order_independent():
+    assert config_hash({"a": 1, "b": 2}) == config_hash({"b": 2, "a": 1}) != config_hash({"a": 2, "b": 2})
