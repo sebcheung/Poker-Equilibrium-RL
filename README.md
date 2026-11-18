@@ -11,6 +11,7 @@ best-response tools.
 | `cfr/` | Jonathan | CFR, CFR+, ES-MCCFR, OS-MCCFR |
 | `results/` | shared | one subdirectory per experiment |
 | `tests/` | shared | game facts, eval-module tests |
+| `docs/` | shared | course project instructions, project proposal |
 
 ## Setup
 
