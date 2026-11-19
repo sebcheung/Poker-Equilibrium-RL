@@ -1,1 +1,1 @@
-"""Tabular CFR family: vanilla CFR, CFR+ and (later) Monte Carlo CFR."""
+"""Tabular CFR family: vanilla CFR, CFR+ and Monte Carlo CFR (external and outcome sampling)."""
