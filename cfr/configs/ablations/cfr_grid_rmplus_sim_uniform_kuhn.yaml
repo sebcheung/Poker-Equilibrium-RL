@@ -1,0 +1,11 @@
+method: cfr_grid_rmplus_sim_uniform
+game: kuhn_poker
+iterations: 2_100_000
+num_evals: 40
+seeds: [0]
+log_current: true
+solver:
+  type: full_tree
+  regret_matching_plus: true
+  alternating_updates: false
+  linear_averaging: false

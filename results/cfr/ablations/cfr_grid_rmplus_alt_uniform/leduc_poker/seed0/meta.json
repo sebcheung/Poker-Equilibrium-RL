@@ -1,0 +1,32 @@
+{
+  "method": "cfr_grid_rmplus_alt_uniform",
+  "game": "leduc_poker",
+  "seed": 0,
+  "config": {
+    "method": "cfr_grid_rmplus_alt_uniform",
+    "game": "leduc_poker",
+    "iterations": 37000,
+    "num_evals": 40,
+    "log_current": true,
+    "solver": {
+      "type": "full_tree",
+      "regret_matching_plus": true,
+      "alternating_updates": true,
+      "linear_averaging": false
+    },
+    "implementation": "ours"
+  },
+  "config_hash": "0b5b7d7a8b",
+  "git": {
+    "commit": "cd4236967ea38b68c6a3f3b159908d8324c1604e",
+    "dirty": false
+  },
+  "versions": {
+    "python": "3.12.5",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.5.4",
+    "torch": "2.15.0+cpu",
+    "pyspiel": "2.0.2"
+  },
+  "started_utc": "2026-11-27T14:56:40+00:00"
+}

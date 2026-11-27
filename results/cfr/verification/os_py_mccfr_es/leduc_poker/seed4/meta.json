@@ -1,0 +1,28 @@
+{
+  "method": "os_py_mccfr_es",
+  "game": "leduc_poker",
+  "seed": 4,
+  "config": {
+    "method": "mccfr_es",
+    "game": "leduc_poker",
+    "iterations": 1000000,
+    "num_evals": 40,
+    "solver": {
+      "type": "external_sampling"
+    },
+    "implementation": "openspiel"
+  },
+  "config_hash": "a451175d36",
+  "git": {
+    "commit": "cd4236967ea38b68c6a3f3b159908d8324c1604e",
+    "dirty": false
+  },
+  "versions": {
+    "python": "3.12.5",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.5.4",
+    "torch": "2.15.0+cpu",
+    "pyspiel": "2.0.2"
+  },
+  "started_utc": "2026-11-27T17:03:08+00:00"
+}

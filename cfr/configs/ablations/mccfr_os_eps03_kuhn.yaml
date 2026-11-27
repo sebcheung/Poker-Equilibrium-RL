@@ -1,0 +1,8 @@
+method: mccfr_os_eps03
+game: kuhn_poker
+iterations: 8_500_000
+num_evals: 40
+seeds: [0, 1, 2]
+solver:
+  type: outcome_sampling
+  epsilon: 0.3

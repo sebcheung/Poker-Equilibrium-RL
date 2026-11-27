@@ -1,0 +1,9 @@
+{
+  "cpu": 0,
+  "low_priority": true,
+  "affinity": [
+    0
+  ],
+  "priority": 16384,
+  "finished_utc": "2026-11-27T16:33:17+00:00"
+}
