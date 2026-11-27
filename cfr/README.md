@@ -11,7 +11,7 @@ OpenSpiel's solvers are used only as a reference, in the tests and in verificati
 - `experiments/run_cfr.py` and `configs/`: the experiment runner and one config per method and game.
   `configs/verification/` and `configs/ablations/` hold the other batches.
 - `experiments/make_figures.py`, `summarize_results.py` and `make_ablation_figures.py`: figures and
-  tables from `results/cfr/`.
+  tables from `results/cfr/`. `experiments/run_headtohead.py`: our agents against the others.
 
 ## Usage
 
@@ -48,9 +48,10 @@ python -m cfr.experiments.run_cfr --config cfr/configs/cfr_plus_leduc.yaml cfr/c
   `--iterations` override every config's.
 - **Results:** each config and seed is one job, written to
   `results/cfr/main/<method>/<game>/seed<k>/`: `curve.csv` and `meta.json` from `RunLogger`,
-  `extra.csv` with the nodes touched and the current policy's exploitability, and `job.json` with
-  the CPU, priority and finish time. `job.json` is written last, so finished runs are skipped (or
-  stop the batch, if their config differs) and a folder without it is rerun. Delete a run's
+  `extra.csv` with the nodes touched and the current policy's exploitability,
+  `average_policy.npy` with the final average policy (`load_policy` reads it back), and `job.json`
+  with the CPU, priority and finish time. `job.json` is written last, so finished runs are skipped
+  (or stop the batch, if their config differs) and a folder without it is rerun. Delete a run's
   folder to rerun it, and don't run two batches into the same folder at once.
 - **Verification:** `--implementation openspiel` runs OpenSpiel's Python solver on the same config,
   without node counts, as `os_py_<method>` in `results/cfr/verification/`. (`os_cfr` and
@@ -71,6 +72,8 @@ python -m cfr.experiments.run_cfr --config cfr/configs/cfr_plus_leduc.yaml cfr/c
 python -m cfr.experiments.run_cfr --config cfr/configs/*.yaml --cpus 2 8
 python -m cfr.experiments.run_cfr --config cfr/configs/verification/*.yaml --implementation openspiel --low-priority --cpus 0 2 4 6 8 10
 python -m cfr.experiments.run_cfr --config cfr/configs/ablations/*.yaml --out results/cfr/ablations --low-priority --cpus 0 2 4 6 8 10
+python -m cfr.experiments.run_headtohead --game kuhn_poker
+python -m cfr.experiments.run_headtohead --game leduc_poker --hands 20000
 python -m cfr.experiments.make_figures
 python -m cfr.experiments.summarize_results
 python -m cfr.experiments.make_ablation_figures
@@ -85,6 +88,10 @@ python -m cfr.experiments.make_ablation_figures
   number of nodes touched and logging the current policy too, and OS-MCCFR with epsilon 0.1, 0.3,
   0.6 and 0.9 (`configs/ablations/`). Epsilon 0.6 with seeds 0–2 must reproduce the main OS runs.
   Give them `--out results/cfr/ablations`, or they land among the main runs.
+- **Head-to-head:** our four main-run agents, Sebastian's NFSP and Deep CFR, random and
+  always-call in one round robin (`experiments/run_headtohead.py`, built on his table code), into
+  `results/cfr/headtohead/`. Seats swap every hand; each pair plays per seed, and CFR and CFR+,
+  which ran once, play for every seed.
 - **Figures** go to `results/cfr/figures/`: `cfr_*` for our four methods against iterations,
   wall-clock and nodes touched, `all_*` with Sebastian's NFSP and Deep CFR as well, `verification_*`
   and `ablation_*`. His runs were timed on another machine, so `all_*_time` compares machines too.
