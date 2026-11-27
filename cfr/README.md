@@ -9,6 +9,9 @@ OpenSpiel's solvers are used only as a reference, in the tests and in verificati
 - `mccfr.py`: `ExternalSamplingSolver` and `OutcomeSamplingSolver`. Both take a seeded
   `np.random.Generator`, and outcome sampling also takes `epsilon` (default 0.6).
 - `experiments/run_cfr.py` and `configs/`: the experiment runner and one config per method and game.
+  `configs/verification/` and `configs/ablations/` hold the other batches.
+- `experiments/make_figures.py`, `summarize_results.py` and `make_ablation_figures.py`: figures and
+  tables from `results/cfr/`.
 
 ## Usage
 
@@ -61,6 +64,34 @@ python -m cfr.experiments.run_cfr --config cfr/configs/cfr_plus_leduc.yaml cfr/c
   lid still sleeps it.
 - On this machine the P-cores are logical CPUs 0, 2, …, 10 (1, 3, … are their hyperthreads) and
   the E-cores, 2.6–2.9× slower, are 12–19.
+
+## Batches, figures and tables
+
+```bash
+python -m cfr.experiments.run_cfr --config cfr/configs/*.yaml --cpus 2 8
+python -m cfr.experiments.run_cfr --config cfr/configs/verification/*.yaml --implementation openspiel --low-priority --cpus 0 2 4 6 8 10
+python -m cfr.experiments.run_cfr --config cfr/configs/ablations/*.yaml --out results/cfr/ablations --low-priority --cpus 0 2 4 6 8 10
+python -m cfr.experiments.make_figures
+python -m cfr.experiments.summarize_results
+python -m cfr.experiments.make_ablation_figures
+```
+
+- **Main:** the four methods on both games, each for about the same training time on one P-core
+  (`configs/*.yaml`). Their wall-clock goes in the report, so they run on an idle machine.
+- **Verification:** OpenSpiel's Python solvers on the main configs with shorter budgets
+  (`configs/verification/`). The figure puts each over our run of the same method, up to our first
+  checkpoint past where OpenSpiel's run stopped.
+- **Ablations:** CFR+ taken apart into all 8 settings of its three switches, each run to the same
+  number of nodes touched and logging the current policy too, and OS-MCCFR with epsilon 0.1, 0.3,
+  0.6 and 0.9 (`configs/ablations/`). Epsilon 0.6 with seeds 0–2 must reproduce the main OS runs.
+  Give them `--out results/cfr/ablations`, or they land among the main runs.
+- **Figures** go to `results/cfr/figures/`: `cfr_*` for our four methods against iterations,
+  wall-clock and nodes touched, `all_*` with Sebastian's NFSP and Deep CFR as well, `verification_*`
+  and `ablation_*`. His runs were timed on another machine, so `all_*_time` compares machines too.
+- **Tables:** `results/cfr/summary.md` (cost per iteration, exploitability at matched wall-clock and
+  nodes, and the cost to reach 0.1, 0.01 and 0.001) and `results/cfr/ablations.md`. Exploitability
+  over seeds is a geometric mean, with the standard deviation of log10 as the spread. Matched costs
+  are ones every run reaches: three decades below the shortest run, and its length.
 
 ## Nodes touched
 
