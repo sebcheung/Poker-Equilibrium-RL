@@ -1,0 +1,12 @@
+# CFR+ (Tammelin, 2014) on Leduc, with the switches of OpenSpiel's CFRPlusSolver.
+# Deterministic, so one seed. About 25 min on one P-core.
+method: cfr_plus
+game: leduc_poker
+iterations: 32_000
+num_evals: 40
+seeds: [0]
+solver:
+  type: full_tree
+  regret_matching_plus: true
+  alternating_updates: true
+  linear_averaging: true

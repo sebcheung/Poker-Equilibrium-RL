@@ -331,3 +331,18 @@ def test_ctrl_c_stops_a_parallel_batch(tmp_path, monkeypatch):
         _run(tmp_path / "out", quick, slow, args=PARALLEL)
     assert not multiprocessing.active_children()
     assert (tmp_path / "out" / "quick").exists() and not slow_curve.parent.exists()
+
+
+def test_shipped_configs_load_and_build_their_solvers():
+    found = set()
+    for path in sorted(CONFIGS.glob("*.yaml")):
+        cfg = run_cfr.load(path)
+        assert path.stem == f"{cfg['method']}_{cfg['game'].removesuffix('_poker')}"
+        assert cfg["num_evals"] == 40
+        if cfg["solver"]["type"] == "full_tree":
+            assert cfg["seeds"] == [0]  # deterministic
+        game = pyspiel.load_game(cfg["game"])
+        for implementation in ("ours", "openspiel"):
+            run_cfr.make_solver(game, cfg["solver"], implementation, 0)
+        found.add((cfg["method"], cfg["game"]))
+    assert found >= set(itertools.product(["cfr", "cfr_plus", "mccfr_es", "mccfr_os"], ["kuhn_poker", "leduc_poker"]))
