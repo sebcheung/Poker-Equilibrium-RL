@@ -1,0 +1,30 @@
+| agent | opponent | chips/hand (95% CI over seeds) | exact |
+|---|---|---|---|
+| cfr | cfr+ | +0.0015 ± 0.0051 | -0.0000 |
+| cfr | es_mccfr | +0.0004 ± 0.0045 | +0.0000 |
+| cfr | os_mccfr | -0.0021 ± 0.0056 | +0.0000 |
+| cfr | nfsp | +0.0498 ± 0.0173 | +0.0529 |
+| cfr | deep_cfr | +0.0020 ± 0.0070 | +0.0042 |
+| cfr | random | +0.1460 ± 0.0068 | +0.1458 |
+| cfr | always_call | +0.1799 ± 0.0078 | +0.1807 |
+| cfr+ | es_mccfr | +0.0017 ± 0.0065 | +0.0000 |
+| cfr+ | os_mccfr | -0.0040 ± 0.0099 | +0.0000 |
+| cfr+ | nfsp | +0.0431 ± 0.0167 | +0.0454 |
+| cfr+ | deep_cfr | +0.0009 ± 0.0072 | +0.0043 |
+| cfr+ | random | +0.1542 ± 0.0085 | +0.1515 |
+| cfr+ | always_call | +0.1912 ± 0.0084 | +0.1918 |
+| es_mccfr | os_mccfr | -0.0021 ± 0.0041 | +0.0000 |
+| es_mccfr | nfsp | +0.0452 ± 0.0269 | +0.0483 |
+| es_mccfr | deep_cfr | +0.0019 ± 0.0055 | +0.0042 |
+| es_mccfr | random | +0.1496 ± 0.0186 | +0.1493 |
+| es_mccfr | always_call | +0.1868 ± 0.0400 | +0.1876 |
+| os_mccfr | nfsp | +0.0342 ± 0.0120 | +0.0369 |
+| os_mccfr | deep_cfr | +0.0026 ± 0.0073 | +0.0044 |
+| os_mccfr | random | +0.1606 ± 0.0047 | +0.1576 |
+| os_mccfr | always_call | +0.2039 ± 0.0148 | +0.2044 |
+| nfsp | deep_cfr | -0.0432 ± 0.0151 | -0.0445 |
+| nfsp | random | +0.2122 ± 0.0707 | +0.2120 |
+| nfsp | always_call | +0.2839 ± 0.0467 | +0.2802 |
+| deep_cfr | random | +0.1509 ± 0.0122 | +0.1501 |
+| deep_cfr | always_call | +0.1755 ± 0.0154 | +0.1756 |
+| random | always_call | +0.0077 ± 0.0066 | +0.0000 |
