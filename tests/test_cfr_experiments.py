@@ -23,6 +23,7 @@ from cfr.mccfr import ExternalSamplingSolver, OutcomeSamplingSolver
 from eval.exploitability import exploitability
 from eval.logger import CSV_COLUMNS
 from eval.plotting import aggregate, load_runs
+from eval.policy import to_tabular
 from nfsp_deepcfr.common import checkpoints
 from nfsp_deepcfr.experiments.summarize_results import to_markdown
 
@@ -70,7 +71,7 @@ def _read(out, method, seed=0):
 
 
 def _files(folder) -> dict:
-    return {path.name: path.read_text() for path in Path(folder).iterdir()}
+    return {path.name: path.read_bytes() for path in Path(folder).iterdir()}
 
 
 def _our_solver(kind, seed):
@@ -152,6 +153,8 @@ def test_logs_what_the_solver_itself_gives(tmp_path, kind):
     assert curve.exploitability.to_numpy() == pytest.approx(average, rel=1e-7)
     assert extra.current_exploitability.to_numpy() == pytest.approx(current, rel=1e-7)
     assert not np.allclose(average, current)
+    saved = run_cfr.load_policy(out / "m" / "kuhn_poker" / "seed3", KUHN).action_probability_array
+    assert np.array_equal(saved, to_tabular(KUHN, solver.average_policy()).action_probability_array)
 
 
 def test_wallclock_counts_only_training(tmp_path, monkeypatch):
@@ -244,6 +247,8 @@ def test_runs_openspiel_with_its_own_names(tmp_path, kind):
     assert extra.nodes_touched.isna().all() and extra.current_exploitability.isna().all()
     assert meta["config"]["implementation"] == "openspiel"
     assert curve.exploitability.iloc[-1] < curve.exploitability.iloc[0]
+    saved = run_cfr.load_policy(out / "os_py_m" / "kuhn_poker" / "seed0", KUHN)
+    assert exploitability(KUHN, saved) == pytest.approx(curve.exploitability.iloc[-1], rel=1e-7)
 
 
 def test_default_out_folders(tmp_path, monkeypatch):

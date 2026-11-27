@@ -22,6 +22,7 @@ from pathlib import Path
 
 import numpy as np
 import pyspiel
+from open_spiel.python import policy as os_policy
 from open_spiel.python.algorithms import cfr as os_cfr
 from open_spiel.python.algorithms import external_sampling_mccfr as os_es
 from open_spiel.python.algorithms import outcome_sampling_mccfr as os_os
@@ -30,6 +31,7 @@ from cfr.full_tree import CFRConfig, CFRSolver
 from cfr.mccfr import ExternalSamplingSolver, OutcomeSamplingSolver
 from eval.exploitability import exploitability
 from eval.logger import RunLogger, config_hash
+from eval.policy import to_tabular
 from nfsp_deepcfr.common import checkpoints, load_config
 
 KEYS = {"method", "game", "iterations", "num_evals", "seeds", "solver", "log_current"}
@@ -173,11 +175,20 @@ def run(job: Job, cpu: int | None = None, low_priority: bool = False) -> None:
                         log.log(it, expl, wallclock)
                         extra.writerow([it, solver.nodes_touched, current])
                         extra_file.flush()
+    # Rows in the order of OpenSpiel's TabularPolicy(game).
+    np.save(folder / "average_policy.npy", to_tabular(game, solver.average_policy()).action_probability_array)
     details = {"cpu": cpu, "low_priority": low_priority, "affinity": affinity, "priority": priority,
                "finished_utc": datetime.now(timezone.utc).isoformat(timespec="seconds")}
     (folder / "job.json").write_text(json.dumps(details, indent=2))
     print(f"finished {job}: {cfg['iterations']:,} iterations, final exploitability {expl:.6g}, "
           f"{wallclock:.1f} s training", flush=True)
+
+
+def load_policy(folder: str | Path, game: pyspiel.Game) -> os_policy.TabularPolicy:
+    """A finished run's final average policy."""
+    policy = os_policy.TabularPolicy(game)
+    policy.action_probability_array[:] = np.load(Path(folder) / "average_policy.npy")
+    return policy
 
 
 def attempt(job: Job, cpu: int | None, low_priority: bool) -> str | None:
