@@ -1,0 +1,9 @@
+# Outcome-sampling MCCFR (Lanctot et al., 2009) on Kuhn. About 4 min per seed on one P-core.
+method: mccfr_os
+game: kuhn_poker
+iterations: 8_500_000
+num_evals: 40
+seeds: [0, 1, 2, 3, 4]
+solver:
+  type: outcome_sampling
+  epsilon: 0.6   # the traverser samples uniformly with this probability

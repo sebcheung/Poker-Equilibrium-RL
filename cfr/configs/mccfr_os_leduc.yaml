@@ -1,0 +1,9 @@
+# Outcome-sampling MCCFR (Lanctot et al., 2009) on Leduc. About 25 min per seed on one P-core.
+method: mccfr_os
+game: leduc_poker
+iterations: 28_000_000
+num_evals: 40
+seeds: [0, 1, 2, 3, 4]
+solver:
+  type: outcome_sampling
+  epsilon: 0.6   # the traverser samples uniformly with this probability
