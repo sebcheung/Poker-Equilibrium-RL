@@ -14,8 +14,9 @@ section 1 of `neural_methods.md`; only what differs for the CFR family is below.
   player reaches, so its count leaves out work that can't change anything.
 - **Budgets.** On each game every method trains for about the same wall-clock time on one P-core,
   frozen as an iteration count per method from measured speed, so runs reproduce from their config:
-  Kuhn about 4 min (235–251 s measured), Leduc about 25 min (1,436–1,591 s) (`cfr/configs/`). An MCCFR iteration is 100× or more
-  cheaper than a full-tree one, so equal iterations would compare nothing the proposal claims.
+  Kuhn about 4 min (235–251 s measured), Leduc about 25 min (1,436–1,591 s) (`cfr/configs/`). An
+  MCCFR iteration is 100× or more cheaper than a full-tree one, so equal iterations would compare
+  nothing the proposal claims.
 - **Wall-clock.** Training time only; evaluating at the 40 log-spaced checkpoints is excluded. The
   main runs were timed on a laptop (Intel i9-13900H, 6 P-cores and 8 E-cores), two at a time, each
   pinned to its own P-core, with nothing else running. Each batch started after a 6-minute warm-up
@@ -30,6 +31,11 @@ section 1 of `neural_methods.md`; only what differs for the CFR family is below.
   and 0–2 for ablations. Over seeds, exploitability is summarized by its geometric mean and its
   spread by the standard deviation of log10 exploitability, at matched wall-clock and matched nodes,
   since it spans several orders of magnitude and the figures are log-log.
+- **Head-to-head.** Each main run saves its final average policy, and these agents join NFSP, Deep
+  CFR, random and always-call in one round robin with the settings of section 3.3 of
+  `neural_results.md`: seats swap every hand, 5 seeds, 50k hands per seed on Kuhn and 20k on Leduc,
+  and the exact expected value from the two policies alongside. Seed k of each MCCFR method plays
+  seed k of the neural methods; CFR and CFR+ ran once, so that run plays for every seed.
 
 ## 2. Methods
 
