@@ -1,0 +1,11 @@
+method: cfr_grid_rm_alt_linear
+game: kuhn_poker
+iterations: 1_100_000
+num_evals: 40
+seeds: [0]
+log_current: true
+solver:
+  type: full_tree
+  regret_matching_plus: false
+  alternating_updates: true
+  linear_averaging: true

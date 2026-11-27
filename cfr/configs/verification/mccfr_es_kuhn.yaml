@@ -1,0 +1,7 @@
+method: mccfr_es
+game: kuhn_poker
+iterations: 1_000_000
+num_evals: 40
+seeds: [0, 1, 2, 3, 4]
+solver:
+  type: external_sampling

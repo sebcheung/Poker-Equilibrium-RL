@@ -1,0 +1,8 @@
+method: mccfr_os_eps09
+game: leduc_poker
+iterations: 28_000_000
+num_evals: 40
+seeds: [0, 1, 2]
+solver:
+  type: outcome_sampling
+  epsilon: 0.9
