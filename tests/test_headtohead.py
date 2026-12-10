@@ -1,7 +1,6 @@
 import numpy as np
 import pyspiel
 import pytest
-import torch
 
 from eval.policy import AlwaysCall, UniformRandom
 from nfsp_deepcfr.experiments.run_headtohead import (build_table, cfr_reference, load_deep_cfr, load_nfsp,
