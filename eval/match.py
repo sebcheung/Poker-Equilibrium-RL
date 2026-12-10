@@ -7,7 +7,6 @@ t-distribution over per-hand payoffs (one seed) or over per-seed means (many see
 from typing import Mapping
 
 import numpy as np
-import pandas as pd
 import pyspiel
 from scipy import stats
 
@@ -60,13 +59,3 @@ def head_to_head(game, policy_a, policy_b, num_hands: int, seeds) -> dict:
     return {"mean": mean, "ci95_over_seeds": ci_seeds, "ci95_over_hands": ci_hands,
             "num_seeds": len(seeds), "hands_per_seed": num_hands}
 
-
-def head_to_head_table(game, policies: Mapping[str, Policy], num_hands: int, seeds) -> pd.DataFrame:
-    """Round robin; row agent's average chips per hand against the column agent."""
-    rows = []
-    names = list(policies)
-    for i, a in enumerate(names):
-        for b in names[i + 1:]:
-            r = head_to_head(game, policies[a], policies[b], num_hands, seeds)
-            rows.append({"agent": a, "opponent": b, **r})
-    return pd.DataFrame(rows)

@@ -1,6 +1,5 @@
 """Experiment plumbing shared by all runners: seeding, configs, eval schedules."""
 
-import copy
 import random
 from pathlib import Path
 
@@ -24,19 +23,14 @@ def checkpoints(total: int, num: int = 30) -> list[int]:
     return [int(p) for p in pts]
 
 
-def _parse(value: str):
-    return yaml.safe_load(value)
-
-
 def load_config(path: str | Path, overrides: list[str] | None = None) -> dict:
     """Loads YAML and applies `a.b=value` overrides (values parsed as YAML)."""
     cfg = yaml.safe_load(Path(path).read_text()) or {}
-    cfg = copy.deepcopy(cfg)
     for item in overrides or []:
         key, _, value = item.partition("=")
         node = cfg
         *parents, leaf = key.split(".")
         for p in parents:
             node = node.setdefault(p, {})
-        node[leaf] = _parse(value)
+        node[leaf] = yaml.safe_load(value)
     return cfg
